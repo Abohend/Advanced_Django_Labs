@@ -1,0 +1,7 @@
+<h2>Template Fragment Cache Example</h2>
+{% load cache %}
+{% cache 120 some_fragment %}
+  <p>This block is cached for 2 minutes.</p>
+  <p>Current time: {% now "H:i:s" %}</p>
+{% endcache %}
+
