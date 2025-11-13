@@ -140,3 +140,10 @@ CACHES = {
 }
 
 CACHE_TTL = 60 * 5 
+
+CELERY_BROKER_URL = 'redis://default:FwssoDZcWuIfaOmsFnIObKvEnCuQtWTY@tramway.proxy.rlwy.net:17793'
+CELERY_RESULT_BACKEND = 'redis://default:FwssoDZcWuIfaOmsFnIObKvEnCuQtWTY@tramway.proxy.rlwy.net:17793'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'UTC'

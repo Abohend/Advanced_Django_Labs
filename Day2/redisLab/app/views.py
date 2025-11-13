@@ -2,6 +2,9 @@ from django.shortcuts import render
 from django.core.cache import cache
 from django.views.decorators.cache import cache_page
 import time
+from .tasks import heavy_task_1, heavy_task_2
+from django.http import JsonResponse
+
 
 # 1. Function cache
 def heavy_function():
@@ -38,3 +41,16 @@ def full_view_cached(request):
 # 4. Template fragment cache
 def fragment_cached_view(request):
     return render(request, 'fragment_cached.html')
+
+
+
+#######################################
+def run_task_1(request):
+    task = heavy_task_1.delay()  
+    return JsonResponse({"task_id": task.id, "status": "Task 1 started"})
+
+def run_task_2(request):
+    x = int(request.GET.get("x", 5))
+    y = int(request.GET.get("y", 7))
+    task = heavy_task_2.delay(x, y)
+    return JsonResponse({"task_id": task.id, "status": f"Task 2 started with {x} + {y}"})
